@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx testbot*)",
+      "mcp__testbot__*"
+    ],
+    "deny": [
+      "Bash(rm *)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "WebFetch"
+    ]
+  },
+  "mcpServers": {
+    "testbot": {
+      "command": "node",
+      "args": [
+        "./bin/mcp.js"
+      ]
+    }
+  }
+}

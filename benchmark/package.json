@@ -1,0 +1,13 @@
+{
+  "name": "airia-evaluation-benchmark",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bench": "node bench.mjs",
+    "pii": "node pii.mjs"
+  },
+  "dependencies": {
+    "aidefence": "3.2.1",
+    "@claude-flow/aidefence": "3.2.2"
+  }
+}
