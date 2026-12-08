@@ -17,7 +17,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ededea);--mute:light-dark(#5b5b57,#a9a9a3);--con:light-dark(#d8d8d4,#33332f);--con2:light-dark(#ececE9,#252523);--y:#ffe600;--yi:#111;--rule:light-dark(#111,#ededea)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-snap-type:y proximity;scroll-padding-top:56px;scroll-behavior:smooth}
+html{scroll-snap-type:y proximity;scroll-padding-top:56px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-underline-offset:3px}
@@ -275,17 +275,26 @@ document.getElementById('nav').innerHTML=plates.map(p=>'<a href="#'+p.id+'">'+es
 document.getElementById('dots').innerHTML=plates.map(p=>'<a href="#'+p.id+'" aria-label="'+esc(p.dataset.t)+'" title="'+esc(p.dataset.t)+'"></a>').join('');
 const links=[...document.querySelectorAll('#nav a')],dots=[...document.querySelectorAll('#dots a')];
 let cur=0;
-const mark=i=>{cur=i;links.forEach((a,j)=>a.classList.toggle('on',j===i));dots.forEach((a,j)=>a.classList.toggle('on',j===i));links[i]?.scrollIntoView({block:'nearest',inline:'nearest'})};
-const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){const i=plates.indexOf(e.target);mark(i);if(e.target.id==='bench')fill()}}},{rootMargin:'-45% 0px -50% 0px'});
+const mark=i=>{cur=i;links.forEach((a,j)=>a.classList.toggle('on',j===i));dots.forEach((a,j)=>a.classList.toggle('on',j===i));const a=links[i],n=a&&a.parentElement;if(n&&n.scrollWidth>n.clientWidth){const l=a.offsetLeft-n.offsetLeft;if(l<n.scrollLeft||l+a.offsetWidth>n.scrollLeft+n.clientWidth)n.scrollLeft=l-16}};
+let lock=0,lockT;
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){if(e.target.id==='bench')fill();if(lock)continue;mark(plates.indexOf(e.target))}}},{rootMargin:'-45% 0px -50% 0px'});
 plates.forEach(p=>io.observe(p));
-const go=i=>{i=Math.max(0,Math.min(plates.length-1,i));plates[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const head=document.querySelector('.top');
+const go=i=>{i=Math.max(0,Math.min(plates.length-1,i));const y=plates[i].getBoundingClientRect().top+scrollY-head.offsetHeight;const sm=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.documentElement.style.scrollSnapType='none';lock=1;mark(i);clearTimeout(lockT);
+window.scrollTo({top:y,behavior:sm?'smooth':'auto'});
+const done=()=>{lock=0;document.documentElement.style.scrollSnapType='';removeEventListener('scrollend',done)};
+addEventListener('scrollend',done);lockT=setTimeout(done,1200)};
+document.querySelectorAll('#nav a,#dots a').forEach((a,k)=>a.addEventListener('click',e=>{e.preventDefault();go(k%plates.length)}));
+const fromHash=()=>{const j=plates.findIndex(p=>'#'+p.id===location.hash);if(j>0)go(j)};
+addEventListener('hashchange',fromHash);
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowDown'||e.key==='j'){e.preventDefault();go(cur+1)}else if(e.key==='ArrowUp'||e.key==='k'){e.preventDefault();go(cur-1)}});
 const prog=document.getElementById('prog');
 const onS=()=>{const h=document.documentElement;prog.style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+'%'};
 addEventListener('scroll',onS,{passive:true});onS();
 setTimeout(fill,1500);
-mark(0);
+mark(0);fromHash();
 }
 </script>
 </body>
