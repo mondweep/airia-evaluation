@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Airia vs rUv's stack</title>
-<meta name="claude:search" content="A scroll-through evaluation of Airia, an enterprise AI governance platform, against rUv's open-source agent stack (ruflo, MetaHarness, AIDefence) and Zscaler AI Protect. Readers move section by section through a verdict, a side-by-side table, a prompt-injection benchmark with recall bars, a market map and test gaps. Styled like an architect's monograph in black, white, concrete grey and safety yellow.">
+<meta name="claude:search" content="A scroll-through evaluation of Airia, an enterprise AI governance platform, against rUv's open-source agent stack (ruflo, MetaHarness, AIDefence) Zscaler AI Protect and RiskMandate. Readers move section by section through a verdict, a side-by-side table, a prompt-injection benchmark with recall bars, a market map and test gaps. Styled like an architect's monograph in black, white, concrete grey and safety yellow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -114,7 +114,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2
  <div class="estate" aria-label="Where each product sits in an AI estate">
   <div class="floor"><div class="lab"><b>Workforce AI use</b>staff and devices using AI apps</div><div class="who"><span class="chip c">Zscaler AI Protect</span><span class="chip">Netskope, Palo Alto and other SSE suites</span></div></div>
   <div class="arrow">prompts and data leave through here</div>
-  <div class="floor"><div class="lab"><b>Governance and gateway</b>policy, inventory, audit</div><div class="who"><span class="chip k">Airia</span><span class="chip">Noma</span><span class="chip">WitnessAI</span><span class="chip">ServiceNow AI Control Tower</span></div></div>
+  <div class="floor"><div class="lab"><b>Governance and gateway</b>policy, inventory, audit</div><div class="who"><span class="chip k">Airia</span><span class="chip">Noma</span><span class="chip">WitnessAI</span><span class="chip">ServiceNow AI Control Tower</span><span class="chip c">RiskMandate</span></div></div>
   <div class="arrow">every agent tool call passes the policy here</div>
   <div class="floor"><div class="lab"><b>Agent build and run</b>frameworks, harnesses, guard libraries</div><div class="who"><span class="chip c">ruflo</span><span class="chip c">agentic-flow</span><span class="chip c">MetaHarness</span><span class="chip c">AIDefence</span><span class="chip">LangGraph</span><span class="chip">CrewAI</span></div></div>
   <p class="note" style="margin-top:6px">Yellow: the product evaluated. Grey: the comparison set tested or reviewed here.</p>
@@ -165,14 +165,22 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2
  <div class="tw"><table class="stack"><thead><tr><th>Area</th><th>Airia</th><th>Zscaler AI Protect</th></tr></thead><tbody id="zs"></tbody></table></div>
 </div></section>
 
-<section class="plate grey" id="market" data-t="Market"><div class="in">
+<section class="plate grey" id="riskmandate" data-t="vs RiskMandate"><div class="in">
+ <div class="no">Airia and RiskMandate</div>
+ <h2>RiskMandate documents and fences in one agent at a time; Airia governs the whole estate.</h2>
+ <p class="lead">RiskMandate is an early, open-source UK start-up that frames agent control as insurability. Its Agent Behaviour Policy records what an agent can reach against what you authorised, and SHarness contains it at the Linux kernel. It sits closer to MetaHarness than to Airia, and could feed Airia's policies rather than replace them.</p>
+ <div class="tw"><table class="stack"><thead><tr><th>Area</th><th>Airia</th><th>RiskMandate</th></tr></thead><tbody id="rm"></tbody></table></div>
+ <p class="note" style="margin-top:12px">SHarness was not run in this evaluation; its probe results are the vendor's own.</p>
+</div></section>
+
+<section class="plate" id="market" data-t="Market"><div class="in">
  <div class="no">The wider market</div>
  <h2>Airia is one of few independents selling orchestration, security and governance together.</h2>
  <p class="lead">At least eight AI security start-ups were bought by large vendors in the 18 months to September 2025, per Forrester. That leaves Airia, Noma and WitnessAI among the larger independents: a differentiator, and an acquisition risk.</p>
  <div class="tw"><table class="stack"><thead><tr><th>Segment</th><th>Main players</th><th>Airia</th><th>rUv's stack</th></tr></thead><tbody id="mkt"></tbody></table></div>
 </div></section>
 
-<section class="plate" id="gaps" data-t="Test gaps"><div class="in two">
+<section class="plate grey" id="gaps" data-t="Test gaps"><div class="in two">
  <div>
   <div class="no">MetaHarness smoke test</div>
   <h2>MetaHarness built a locked-down agent in under a minute.</h2>
@@ -193,9 +201,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2
  </div>
 </div></section>
 
-<section class="plate grey" id="sources" data-t="Sources"><div class="in">
+<section class="plate" id="sources" data-t="Sources"><div class="in">
  <div class="no">Method and sources</div>
- <h2>Every Airia and Zscaler claim is the vendor's own; every AIDefence number is measured.</h2>
+ <h2>Every Airia, Zscaler and RiskMandate claim is the vendor's own; every AIDefence number is measured.</h2>
  <p>Test sets: deepset/prompt-injections (626 rows from a GitHub mirror of the 662-row original, English and German), the WhyLabs jailbreak eval set (127 attacks), and a hand-written 28-case agentic set. Code, data and raw results: <a href="https://github.com/mondweep/airia-evaluation">github.com/mondweep/airia-evaluation</a>.</p>
  <ul class="src" id="src"></ul>
  <div class="navb"><button type="button" data-go="0">Back to the top ↑</button></div>
@@ -225,6 +233,15 @@ const zs=[
 ["Compliance","Evidence mapped to EU AI Act, NIST AI RMF, ISO 42001, SOC 2, HIPAA; approvals.","NIST AI RMF and EU AI Act alignment, compliance heat map, executive usage reports."],
 ["Deployment","SaaS, private cloud, on-prem, air-gapped, hybrid.","Zscaler's cloud, private access via ZPA."],
 ["Vendor","Founded 2024; 300+ customers claimed.","Large public security company; partners include AWS, Google Cloud, OpenAI, Databricks."]];
+const rm=[
+["Core idea","Central control plane for every model, agent and tool.","Insurability layer for agentic AI: per-agent policy plus a boundary the agent cannot reach."],
+["Policy model","Agent Constraints: allow, block, redact or require approval per tool call, set centrally.","Agent Behaviour Policy: grant, mandate, the gap between them, and the barrier, over 23 capability ids. 16 free templates (Claude Code, ChatGPT, GitHub Actions, n8n, Gmail, Microsoft 365)."],
+["Enforcement","Network gateway in front of models, tools and MCP servers.","Per-call hooks, and SHarness: a Linux launcher using Landlock and namespaces. Only file and network controls run today (v0.2.0)."],
+["Discovery","Shadow-AI discovery and a central inventory.","None; you map each agent, or pay them to."],
+["Guardrails","Prompt protection, output safety, masking, red teaming.","No content guardrails; six containment probes, all held per the vendor."],
+["Compliance","Evidence mapped to EU AI Act, NIST AI RMF, ISO 42001, SOC 2, HIPAA.","No framework mapping yet; Licence to Operate template and Insurability Index planned."],
+["Licence and price","Proprietary; enterprise by quote.","Apache-2.0. Fixed-price services from £500 for one agent's policy to £5,000 to map and control your agents in about two days."],
+["Maturity","Founded 2024; $100M; 300+ customers claimed.","Pre-institutional funding; trading via The Cyber Boardroom (UK); Web Summit 2026 results self-reported, mostly in observe mode."]];
 const mkt=[
 ["Runtime security, mostly bought by big vendors","Palo Alto Prisma AIRS, Cisco AI Defense, Check Point (Lakera), SentinelOne, CrowdStrike, F5, Zscaler (SPLX)","Overlaps on guardrails and red teaming; adds orchestration and governance.","AIDefence is a lightweight library filter by comparison."],
 ["Independent AI and agent security","Noma, WitnessAI, HiddenLayer, Lasso, Zenity, Runlayer","Closest rivals; Airia's edge is its built-in agent builder.","MetaHarness MCP policy covers a small slice of a gateway."],
@@ -241,11 +258,13 @@ const src=[
 ["ruflo on GitHub","https://github.com/ruvnet/ruflo"],["MetaHarness on GitHub","https://github.com/ruvnet/metaharness"],["AIDefence plugin README","https://raw.githubusercontent.com/ruvnet/claude-flow/HEAD/plugins/ruflo-aidefence/README.md"],
 ["Zscaler AI Security Suite, Help Net Security","https://helpnetsecurity.com/2026/01/27/zscaler-ai-security-suite"],["Zscaler agentic AI innovations","https://ir.zscaler.com/node/16131"],["Zscaler acquires SPLX","https://ir.zscaler.com/node/15336"],
 ["AI security M&A, Forrester","https://www.forrester.com/blogs/securing-ais-ma-feeding-frenzy-is-on"],["Agentic AI security funding, RSAC 2026","https://softwarestrategiesblog.com/2026/03/28/agentic-ai-security-startups-funding-mna-rsac-2026/"],["AI governance tools 2026, TechTarget","https://www.techtarget.com/ai/tip/The-best-AI-governance-tools-and-platforms-in-2026"],["Agent orchestration compared, Glean","https://www.glean.com/blog/agent-orchestration-platforms-compared"],
+["RiskMandate","https://riskmandate.ai"],["RiskMandate Agent Behaviour Policy","https://riskmandate.ai/agent-behaviour-policy.html"],["RiskMandate SHarness","https://riskmandate.ai/secure-harness.html"],
 ["deepset/prompt-injections","https://huggingface.co/datasets/deepset/prompt-injections"],["WhyLabs open source","https://github.com/whylabs/whylabs-oss"]];
 const rows=a=>a.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('');
 document.getElementById('cmp').innerHTML=rows(cmp);
 document.getElementById('zs').innerHTML=rows(zs);
 document.getElementById('mkt').innerHTML=rows(mkt);
+document.getElementById('rm').innerHTML=rows(rm);
 document.getElementById('src').innerHTML=src.map(([t,u])=>'<li><a href="'+esc(u)+'">'+esc(t)+'</a></li>').join('');
 const pk=["aidefence","@claude-flow/aidefence"];
 document.getElementById('sets').innerHTML=sets.map(([n,s,v,x])=>'<div class="set"><h3>'+esc(n)+'<small>'+esc(s)+'</small></h3>'+v.map((p,i)=>'<div class="row"><span>'+esc(pk[i])+'</span><div class="bar'+(i?' y':'')+'"><i data-w="'+p+'" style="width:0"></i></div><span class="v">'+p.toFixed(1)+'%</span></div>').join('')+'<div class="note">'+esc(x)+'</div></div>').join('');

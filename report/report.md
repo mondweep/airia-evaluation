@@ -63,6 +63,23 @@ Zscaler governs how people and devices use AI; Airia governs the agents and AI a
 
 **When to pick which:** if you already run Zscaler and the main worry is staff pasting data into public AI tools, extend Zscaler first. If you are building agents that call internal tools and need per-call policy, model routing and audit evidence, Airia fits better. Many enterprises will need both: Zscaler for workforce AI traffic, and Airia, or a similar agent gateway, for the agent estate. Neither vendor publishes detection accuracy, so include both in the 781-prompt trial test.
 
+## Airia vs RiskMandate
+
+RiskMandate is an early-stage, open-source take on one slice of what Airia does: writing down and enforcing what each agent may do, framed as making agents insurable. Airia is a full platform with a gateway, inventory, guardrails and compliance reporting. RiskMandate describes one agent at a time in an Agent Behaviour Policy and contains it at the operating-system level with SHarness. It sits closer to MetaHarness than to Airia, and could feed Airia's policies rather than replace them.
+
+| Area | Airia | RiskMandate |
+| --- | --- | --- |
+| Core idea | Central control plane for every model, agent and tool. | "Insurability layer for agentic AI": per-agent policy plus a boundary the agent cannot reach. |
+| Policy model | Agent Constraints: allow, block, redact or require approval per tool call, set centrally. | Agent Behaviour Policy: what the agent can reach (grant), what you authorised (mandate), the gap (delta) and what stops it (barrier), over 23 capability ids. Describes; does not score. 16 free templates for Claude Code, Claude Desktop, ChatGPT, GitHub Actions, n8n and Gmail, Drive and Microsoft 365 connectors. |
+| Enforcement | Network gateway in front of models, tools and MCP servers. | Hooks that check a rule on every agent call, and SHarness: a Linux launcher using Landlock, namespaces and per-part users. Only file and network controls run today (v0.2.0). |
+| Discovery and inventory | Shadow-AI discovery and a central inventory. | None; you map each agent, or pay them to. |
+| Guardrails and red teaming | Prompt protection, output safety, masking, agent red teaming. | No content guardrails. SHarness ships six containment probes; all six held, per the vendor. |
+| Compliance | Evidence mapped to EU AI Act, NIST AI RMF, ISO 42001, SOC 2, HIPAA. | No framework mapping published; a Licence to Operate template and an Insurability Index are planned. |
+| Licence and price | Proprietary; $0 to $250 monthly plans per trackers, enterprise by quote. | Apache-2.0 code, CC BY policies. Fixed-price services: £500 for one agent's policy, £1,500 worked through with you, £5,000 to map and control your agents in about two days, £20,000 engagement. |
+| Maturity | Founded 2024; $100M; 300+ customers claimed. | Co-founded by Nimay Parekh and Dinis Cruz; trading through The Cyber Boardroom (UK) while its own company is set up; no institutional funding yet; its Web Summit 2026 results are self-reported and ran mostly in observe mode. |
+
+**When it fits:** RiskMandate is a low-cost way for a small team to document and lock down a handful of agents, such as Claude Code or n8n with broad credentials, and to show an insurer or auditor what each one can and cannot do. Airia fits when you need that control across hundreds of agents, plus discovery, guardrails and compliance evidence. SHarness was not run here: running an unreviewed sandboxing tool was blocked in our test environment, so its probes are vendor-reported.
+
 ## Hands-on: AIDefence on 781 test prompts
 
 AIDefence is precise but misses most injections that do not use stock phrases. Across two public sets it never flagged a benign prompt, but recall stayed between 14% and 33%. On our own 28-case agentic set it caught two-thirds of attacks and wrongly flagged 4 of 13 harmless prompts.
@@ -133,3 +150,10 @@ Zscaler:
 - [Zscaler AI Protect enhancements, Zscaler blog](https://www.zscaler.com/de/blogs/product-insights/zscaler-ai-protect-raises-the-bar-for-ai-security)
 - [Project AI-Guardian expansion, Zscaler](https://ir.zscaler.com/node/16146)
 - [Zscaler acquires SPLX, Zscaler](https://ir.zscaler.com/node/15336)
+
+RiskMandate:
+
+- [RiskMandate home page](https://riskmandate.ai)
+- [RiskMandate about](https://riskmandate.ai/about.html)
+- [Agent Behaviour Policy](https://riskmandate.ai/agent-behaviour-policy.html)
+- [SHarness](https://riskmandate.ai/secure-harness.html)
