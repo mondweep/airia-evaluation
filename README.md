@@ -5,6 +5,7 @@ An evaluation of [Airia](https://airia.com/), an enterprise AI security, governa
 - **Report:** [report/report.md](report/report.md) (snapshot of the live Claude Doc, as of 8 December 2026)
 - **Prompt-injection benchmark:** [benchmark/](benchmark/) — AIDefence run over 781 labelled prompts
 - **MetaHarness smoke test:** [metaharness/](metaharness/)
+- **Airia vs Zscaler for AI governance:** a head-to-head section in the report
 
 ## Headline findings
 

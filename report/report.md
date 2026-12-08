@@ -44,6 +44,25 @@ Airia is one of the few independent vendors that sells orchestration, runtime se
 
 The security segment has consolidated fast: at least eight AI security start-ups were bought by large vendors in the 18 months to September 2025, per Forrester. That leaves Airia, Noma and WitnessAI among the larger independents, which is both a differentiator and an acquisition risk for buyers.
 
+## Airia vs Zscaler for AI governance
+
+Zscaler governs how people and devices use AI; Airia governs the agents and AI apps you build and run. Zscaler's AI Protect suite (launched January 2026) sits inline in its Zero Trust Exchange, so it sees employee traffic to 2,900+ AI apps and applies its mature DLP. Airia sits in the path between your agents, models and tools, so it can build agents, route models and block individual tool calls. They overlap on shadow-AI discovery, MCP control, red teaming and compliance reporting.
+
+| Area | Airia | Zscaler AI Protect |
+| --- | --- | --- |
+| Where it enforces | AI gateway between agents, models and tools. | Inline proxy (Zero Trust Exchange) for user, endpoint and private-app traffic. |
+| Shadow-AI discovery | Discovers apps, models, agents and MCP servers and maps owners and data exposure. | Stronger for workforce use: 2,900+ AI apps seen in traffic, AI embedded in SaaS, endpoint AI tools, agents and MCP servers in AWS, Azure and GCP, and AI code scanning. |
+| Employee GenAI use and data loss | Data masking and output checks for traffic through Airia. | Stronger: prompt controls across 250+ GenAI apps, multi-turn inspection, prompt replay, Zscaler DLP, and OpenAI and Anthropic compliance APIs. |
+| Agent and tool-call control | Stronger and more mature: Agent Constraints (GA September 2025) allow, block, redact or require approval per tool call and parameter. | AI Broker (announced June 2026) brokers MCP and agent-to-agent traffic with an Agent Registry and access controls. Newer and more coarse-grained. |
+| Building and running agents | Yes: agent builder, orchestration, model routing with failover. | No; it secures agents built elsewhere. |
+| Red teaming | Agent red teaming. | AI and MCP red teaming from SPLX (acquired November 2025), plus a prompt hardening service. |
+| Compliance and audit | Central inventory, risk classes, approvals, evidence mapped to EU AI Act, NIST AI RMF, ISO 42001, SOC 2, HIPAA. | Alignment with NIST AI RMF and EU AI Act, a compliance heat map and executive GenAI usage reports. Less depth on approval workflows and evidence. |
+| Deployment | SaaS, private cloud incl. GovCloud, on-prem and air-gapped, hybrid. | Zscaler's cloud, with private access through ZPA. Fits shops already on Zscaler. |
+| Vendor scale | Founded 2024; 300+ customers claimed. | Public security company with a large installed base and partner ecosystem (Project AI-Guardian with AWS, Google Cloud, OpenAI, Databricks and others). |
+| Pricing | Third-party trackers list $0, $50 and $250 monthly plans; enterprise by quote. | Not published; sold as part of Zscaler's platform. |
+
+**When to pick which:** if you already run Zscaler and the main worry is staff pasting data into public AI tools, extend Zscaler first. If you are building agents that call internal tools and need per-call policy, model routing and audit evidence, Airia fits better. Many enterprises will need both: Zscaler for workforce AI traffic, and Airia, or a similar agent gateway, for the agent estate. Neither vendor publishes detection accuracy, so include both in the 781-prompt trial test.
+
 ## Hands-on: AIDefence on 781 test prompts
 
 AIDefence is precise but misses most injections that do not use stock phrases. Across two public sets it never flagged a benign prompt, but recall stayed between 14% and 33%. On our own 28-case agentic set it caught two-thirds of attacks and wrongly flagged 4 of 13 harmless prompts.
@@ -106,3 +125,11 @@ Market landscape:
 - [Best AI governance tools in 2026, TechTarget](https://www.techtarget.com/ai/tip/The-best-AI-governance-tools-and-platforms-in-2026)
 - [Agent orchestration platforms compared, Glean](https://www.glean.com/blog/agent-orchestration-platforms-compared)
 - [LlamaFirewall paper, Meta](https://arxiv.org/pdf/2505.03574)
+
+Zscaler:
+
+- [Zscaler AI Security Suite, Help Net Security, January 2026](https://helpnetsecurity.com/2026/01/27/zscaler-ai-security-suite)
+- [Zscaler agentic AI innovations, June 2026](https://ir.zscaler.com/node/16131)
+- [Zscaler AI Protect enhancements, Zscaler blog](https://www.zscaler.com/de/blogs/product-insights/zscaler-ai-protect-raises-the-bar-for-ai-security)
+- [Project AI-Guardian expansion, Zscaler](https://ir.zscaler.com/node/16146)
+- [Zscaler acquires SPLX, Zscaler](https://ir.zscaler.com/node/15336)
