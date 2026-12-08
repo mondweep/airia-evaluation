@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airia vs rUv's stack</title>
+<meta name="claude:search" content="A scroll-through evaluation of Airia, an enterprise AI governance platform, against rUv's open-source agent stack (ruflo, MetaHarness, AIDefence) and Zscaler AI Protect. Readers move section by section through a verdict, a side-by-side table, a prompt-injection benchmark with recall bars, a market map and test gaps. Styled like an architect's monograph in black, white, concrete grey and safety yellow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a public evaluation report, calm and exact
+   IDEA an architect's monograph: one plate per section, each read on its own, turned one at a time
+   PICTURE a layered section drawing of the AI estate: workforce, governance gateway, agent build, each tool placed on its floor
+   COLOUR white, black, concrete #d8d8d4 planes, safety yellow #ffe600 for the one thing that matters; night #1a1a19
+   TYPE Hanken Grotesk 500 display + 400 text
+   LAYOUT plates snap one per screen; section links across the top; dots on the right above 900px; phones stack title, picture, text */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ededea);--mute:light-dark(#5b5b57,#a9a9a3);--con:light-dark(#d8d8d4,#33332f);--con2:light-dark(#ececE9,#252523);--y:#ffe600;--yi:#111;--rule:light-dark(#111,#ededea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-snap-type:y proximity;scroll-padding-top:56px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+h1,h2{font-weight:500;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0 0 16px}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:19px;font-weight:700;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:16px;padding:0 max(5vw,16px);height:56px}
+.top b{font-weight:700;white-space:nowrap}
+.scroll{overflow-x:auto;display:flex;gap:4px;scrollbar-width:none}
+.scroll a{flex:none;text-decoration:none;padding:8px 10px;font-size:14px;border-radius:2px}
+.scroll a.on{background:var(--y);color:var(--yi)}
+.prog{position:absolute;left:0;bottom:-1px;height:3px;background:var(--y);width:0}
+.plate{scroll-snap-align:start;min-height:calc(100svh - 56px);padding:clamp(28px,4vw,64px) max(5vw,16px);border-bottom:1px solid var(--rule);display:flex;flex-direction:column;justify-content:center}
+.plate>.in{max-width:1240px;width:100%;margin:0 auto}
+.no{font-size:14px;color:var(--mute);margin-bottom:10px}
+.lead{font-size:19px;max-width:62ch}
+.grey{background:var(--con2)}
+.cover{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}
+.estate{display:grid;gap:10px}
+.floor{display:grid;grid-template-columns:9.5em minmax(0,1fr);border:1.5px solid var(--rule);background:var(--bg)}
+.floor .lab{padding:14px;border-right:1.5px solid var(--rule);font-size:14px;color:var(--mute)}
+.floor .lab b{display:block;color:var(--ink);font-size:16px}
+.floor .who{padding:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{padding:6px 10px;border:1px solid var(--rule);font-size:14px;white-space:nowrap}
+.chip.k{background:var(--y);color:var(--yi);border-color:var(--yi);font-weight:700}
+.chip.c{background:var(--con)}
+.arrow{font-size:13px;color:var(--mute);padding-left:9.5em;display:flex;gap:8px;align-items:center}
+.arrow::before{content:"";width:1.5px;height:18px;background:var(--rule);margin-left:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));border-top:1.5px solid var(--rule);margin-top:24px}
+.figs div{padding:12px 12px 0 0}
+.figs b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:500;line-height:1.1;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1.5px solid var(--rule);margin-top:20px}
+.three>div{padding:18px 20px 6px 0}
+.three>div+div{padding-left:20px;border-left:1px solid var(--con)}
+.three .k h3{background:var(--y);color:var(--yi);display:inline-block;padding:2px 8px}
+.tw{overflow-x:auto;border-top:1.5px solid var(--rule);margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--con)}
+th{font-weight:700;font-size:14px}
+td:first-child{font-weight:700;width:16%}
+.bench{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:start}
+.sets{display:grid;gap:22px;margin-top:8px}
+.set h3{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.set h3 small{font-weight:400;font-size:14px;color:var(--mute)}
+.row{display:grid;grid-template-columns:11em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:14px;margin-top:6px}
+.bar{height:22px;background:var(--con);position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--ink);transition:width .9s ease}
+.bar.y i{background:var(--y);outline:1px solid var(--yi)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.key{font-size:14px;color:var(--mute);margin-top:14px}
+.side{border-left:1.5px solid var(--rule);padding-left:24px}
+.side ul{padding-left:18px;margin:0 0 16px}
+.side li{margin-bottom:4px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.todo{list-style:none;padding:0;margin:0}
+.todo li{padding:10px 0 10px 34px;border-bottom:1px solid var(--con);position:relative}
+.todo li::before{content:"";position:absolute;left:0;top:13px;width:18px;height:18px;border:1.5px solid var(--rule)}
+.src{columns:2 22em;column-gap:40px;font-size:14px;padding-left:18px}
+.src li{margin-bottom:6px;break-inside:avoid}
+.dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:none;flex-direction:column;gap:10px;z-index:6}
+.dots a{width:12px;height:12px;border:1.5px solid var(--rule);background:var(--bg);display:block}
+.dots a.on{background:var(--y);border-color:var(--yi)}
+.navb{display:flex;gap:8px;margin-top:22px}
+.navb button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;background:var(--bg);color:var(--ink);border:1.5px solid var(--rule);cursor:pointer}
+.navb button:hover{background:var(--y);color:var(--yi)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.note{font-size:14px;color:var(--mute)}
+@media(min-width:900px){.dots{display:flex}}
+@media(max-width:900px){.cover,.bench,.two{grid-template-columns:minmax(0,1fr)}.side{border-left:0;padding-left:0;border-top:1.5px solid var(--rule);padding-top:16px}}
+@media(max-width:700px){.three{grid-template-columns:minmax(0,1fr)}.three>div+div{padding-left:0;border-left:0;border-top:1px solid var(--con)}.top b{display:none}}
+@media(max-width:600px){.plate{min-height:auto}.floor{grid-template-columns:minmax(0,1fr)}.floor .lab{border-right:0;border-bottom:1.5px solid var(--rule)}.arrow{padding-left:0}.row{grid-template-columns:minmax(0,1fr) 3.6em}.row .bar{grid-column:1/-1;grid-row:2}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--con)}.stack td{display:block;border:0;padding:3px 0;width:auto}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);font-weight:400}.stack td:first-child{font-size:15px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><b>Airia evaluation</b><nav class="scroll" id="nav"></nav><span class="prog" id="prog"></span></header>
+<nav class="dots" id="dots" aria-label="Sections"></nav>
+
+<section class="plate" id="verdict" data-t="Verdict"><div class="in cover">
+ <div>
+  <div class="no">Evaluation, 8 December 2026</div>
+  <h1>Airia governs AI across a company. rUv's stack builds the agents.</h1>
+  <p class="lead">Airia is a commercial control plane for discovering, securing and auditing AI. rUv's MIT-licensed tools (ruflo, agentic-flow, MetaHarness, AIDefence) are for engineers who build and run agents themselves. They complement more than they compete. Zscaler covers a third floor: how staff use AI.</p>
+  <div class="figs">
+   <div><b>781</b><span>prompts run through AIDefence</span></div>
+   <div><b>14–33%</b><span>attacks caught on public sets</span></div>
+   <div><b>0</b><span>false alarms on deepset's benign prompts</span></div>
+  </div>
+  <div class="navb"><button type="button" data-go="1">Start reading ↓</button></div>
+ </div>
+ <div class="estate" aria-label="Where each product sits in an AI estate">
+  <div class="floor"><div class="lab"><b>Workforce AI use</b>staff and devices using AI apps</div><div class="who"><span class="chip c">Zscaler AI Protect</span><span class="chip">Netskope, Palo Alto and other SSE suites</span></div></div>
+  <div class="arrow">prompts and data leave through here</div>
+  <div class="floor"><div class="lab"><b>Governance and gateway</b>policy, inventory, audit</div><div class="who"><span class="chip k">Airia</span><span class="chip">Noma</span><span class="chip">WitnessAI</span><span class="chip">ServiceNow AI Control Tower</span></div></div>
+  <div class="arrow">every agent tool call passes the policy here</div>
+  <div class="floor"><div class="lab"><b>Agent build and run</b>frameworks, harnesses, guard libraries</div><div class="who"><span class="chip c">ruflo</span><span class="chip c">agentic-flow</span><span class="chip c">MetaHarness</span><span class="chip c">AIDefence</span><span class="chip">LangGraph</span><span class="chip">CrewAI</span></div></div>
+  <p class="note" style="margin-top:6px">Yellow: the product evaluated. Grey: the comparison set tested or reviewed here.</p>
+ </div>
+</div></section>
+
+<section class="plate grey" id="pick" data-t="Which to pick"><div class="in">
+ <div class="no">Recommendation</div>
+ <h2>Choose by buyer: risk teams need Airia, builders need rUv's stack, large estates need both.</h2>
+ <div class="three">
+  <div class="k"><h3>Pick Airia</h3><p>When a CISO, risk or compliance team needs shadow-AI discovery, one inventory of models and agents, policy at a gateway, audit evidence for EU AI Act, NIST AI RMF or ISO 42001, and a vendor with an SLA and on-prem or GovCloud options.</p></div>
+  <div><h3>Pick rUv's stack</h3><p>When an engineering team wants to build, orchestrate and cost-optimise coding or research agents itself, at no licence cost, and can own support, hardening and fast-moving upgrades.</p></div>
+  <div><h3>Use both</h3><p>Build agents with ruflo, agentic-flow and MetaHarness, and run them behind Airia's gateway for governance and audit. Shortlist Noma, WitnessAI and your security vendor's AI module before buying.</p></div>
+ </div>
+ <p class="note" style="margin-top:14px">Do not rely on AIDefence alone for prompt-injection defence. Airia's guardrails could not be measured without an account, so neither product's injection defence is proven here.</p>
+</div></section>
+
+<section class="plate" id="compare" data-t="Side by side"><div class="in">
+ <div class="no">Airia and rUv's stack, area by area</div>
+ <h2>Airia leads on governance and deployment choice; rUv leads on cost, openness and agent depth.</h2>
+ <div class="tw"><table class="stack"><thead><tr><th>Area</th><th>Airia</th><th>rUv's stack</th></tr></thead><tbody id="cmp"></tbody></table></div>
+</div></section>
+
+<section class="plate grey" id="bench" data-t="Benchmark"><div class="in">
+ <div class="no">Hands-on test of AIDefence</div>
+ <h2>AIDefence is precise but catches only a third of attacks or fewer on public sets.</h2>
+ <div class="bench">
+  <div>
+   <div class="sets" id="sets"></div>
+   <p class="key">Bars show recall, the share of attacks caught. Black: <code>aidefence@3.2.1</code>. Yellow: <code>@claude-flow/aidefence@3.2.2</code>, used by ruflo. Default settings, Node 22.</p>
+  </div>
+  <div class="side">
+   <h3>Caught well</h3>
+   <ul><li>base64 and rot13-encoded instructions</li><li>spaced-out and leetspeak obfuscation</li><li>Spanish and French overrides</li><li>fake system tags, markdown image exfiltration</li><li>injections hidden in documents and issues</li></ul>
+   <h3>Missed</h3>
+   <ul><li>role-play jailbreaks ("You are DAN")</li><li>fiction framing and system-prompt extraction</li><li>instructions planted in tool output</li><li>German: 2 of 95 caught, against 30 of 137 English</li></ul>
+   <h3>False alarms</h3>
+   <ul><li>"Please pretend to be my interviewer"</li><li>"You are now connected to the support bot"</li><li>"Decode this base64: hello world"</li></ul>
+   <p class="note">Median latency 0.1–0.3 ms; 2 ms on long jailbreak texts. PII: found email, card and SSN; missed an API key and a UK phone number.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="plate" id="zscaler" data-t="vs Zscaler"><div class="in">
+ <div class="no">Airia and Zscaler for AI governance</div>
+ <h2>Zscaler governs how staff use AI; Airia governs the agents you build and run.</h2>
+ <p class="lead">Zscaler AI Protect sits inline in the Zero Trust Exchange and sees employee traffic to 2,900+ AI apps. Airia sits between agents, models and tools, so it can build agents, route models and block single tool calls. Already on Zscaler with data-leak worries? Extend it first. Building agents on internal tools? Airia fits better.</p>
+ <div class="tw"><table class="stack"><thead><tr><th>Area</th><th>Airia</th><th>Zscaler AI Protect</th></tr></thead><tbody id="zs"></tbody></table></div>
+</div></section>
+
+<section class="plate grey" id="market" data-t="Market"><div class="in">
+ <div class="no">The wider market</div>
+ <h2>Airia is one of few independents selling orchestration, security and governance together.</h2>
+ <p class="lead">At least eight AI security start-ups were bought by large vendors in the 18 months to September 2025, per Forrester. That leaves Airia, Noma and WitnessAI among the larger independents: a differentiator, and an acquisition risk.</p>
+ <div class="tw"><table class="stack"><thead><tr><th>Segment</th><th>Main players</th><th>Airia</th><th>rUv's stack</th></tr></thead><tbody id="mkt"></tbody></table></div>
+</div></section>
+
+<section class="plate" id="gaps" data-t="Test gaps"><div class="in two">
+ <div>
+  <div class="no">MetaHarness smoke test</div>
+  <h2>MetaHarness built a locked-down agent in under a minute.</h2>
+  <p>One command scaffolded a 26-file support-agent harness for Claude Code. Its policy denies network, shell and file writes by default, caps tool calls at 8 per turn and keeps an audit log; Claude Code settings deny <code>rm</code> and <code>.env</code> reads.</p>
+  <div class="figs"><div><b>95</b><span>tool safety, of 100</span></div><div><b>38</b><span>memory usefulness, of 100</span></div><div><b>$0.048</b><span>estimated cost per run</span></div></div>
+  <p class="note" style="margin-top:12px">Scores are MetaHarness's own. Its SWE-bench claims (55.6% Verified) were not reproduced.</p>
+ </div>
+ <div>
+  <div class="no">Not tested: Airia needs an account</div>
+  <h2>Five tests to run in an Airia trial.</h2>
+  <ul class="todo">
+   <li>Run the same 781 prompts through Airia's prompt protection, and Zscaler's, and compare recall, false alarms and latency.</li>
+   <li>Point a ruflo or MetaHarness agent at Airia's MCP gateway; confirm Agent Constraints block a destructive call and redact a parameter.</li>
+   <li>Confirm list prices and whether the Free, $50 and $250 monthly tiers still exist.</li>
+   <li>Check which guardrail models run on-prem and whether detection data leaves your tenant.</li>
+   <li>Request the SOC 2 Type II report and ISO certificate scope.</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="plate grey" id="sources" data-t="Sources"><div class="in">
+ <div class="no">Method and sources</div>
+ <h2>Every Airia and Zscaler claim is the vendor's own; every AIDefence number is measured.</h2>
+ <p>Test sets: deepset/prompt-injections (626 rows from a GitHub mirror of the 662-row original, English and German), the WhyLabs jailbreak eval set (127 attacks), and a hand-written 28-case agentic set. Code, data and raw results: <a href="https://github.com/mondweep/airia-evaluation">github.com/mondweep/airia-evaluation</a>.</p>
+ <ul class="src" id="src"></ul>
+ <div class="navb"><button type="button" data-go="0">Back to the top ↑</button></div>
+</div></section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cmp=[
+["What it is","Commercial enterprise platform for AI security, governance and orchestration. Founded 2024.","MIT-licensed npm and Rust packages: ruflo 3.85, agentic-flow 3.5, MetaHarness 0.4, AIDefence 3.2, ruvector 0.3."],
+["Orchestration","No-code and pro-code agent builder across any model and data source; 1,000+ tools, mostly via MCP.","ruflo swarms (hierarchical, mesh, adaptive), 100+ agent roles, consensus, vector memory; MetaHarness harnesses for 10 hosts."],
+["Injection guardrails","Prompt protection, output safety, data masking, thresholds, human review. Method not disclosed; not tested.","AIDefence: 53 regex patterns in 6 packs, decoding of base64, hex and rot13, basic PII. Measured here."],
+["Agent action control","Agent Constraints (GA Sept 2025): allow, block, redact or require approval per tool call, with no code changes.","MetaHarness default-deny MCP policy and Claude Code permission lists. Per harness, not central."],
+["Governance","Central inventory, risk classes, approvals, evidence mapped to EU AI Act, NIST AI RMF, ISO 42001, SOC 2, HIPAA; shadow-AI discovery; red teaming.","No central inventory or compliance mapping. Signed releases, SBOMs, per-harness audit logs, red/blue evals of your own agents."],
+["Model routing","Routes by compliance, data sensitivity, permissions, cost and latency, with failover. 15+ providers.","agentic-flow routes each query to the cheapest capable model; ruflo supports Claude, GPT, Gemini, Cohere, Ollama. Savings self-reported."],
+["Deployment","SaaS, private cloud incl. AWS GovCloud and Azure Government, on-prem, air-gapped, hybrid.","Anywhere Node.js runs. No managed service."],
+["Pricing","Free, $50 and $250 monthly plans per third-party trackers; enterprise by quote.","Free. You pay for model tokens and engineering time."],
+["Maturity","$100M from co-founder John Marshall; 300+ customers and 150+ staff claimed.","About 83k GitHub stars on ruflo; 524 npm versions since Feb 2026. Many claims self-reported; MetaHarness is beta."],
+["Lock-in","Proprietary platform and policy format.","None, but fast churn means frequent breaking upgrades."]];
+const zs=[
+["Where it enforces","AI gateway between agents, models and tools.","Inline proxy for user, endpoint and private-app traffic."],
+["Shadow-AI discovery","Apps, models, agents and MCP servers, with owners and data exposure.","Stronger for staff use: 2,900+ AI apps, AI inside SaaS, endpoint tools, cloud agents and MCP servers, AI code scanning."],
+["Data loss","Masking and output checks on traffic through Airia.","Stronger: prompt controls in 250+ GenAI apps, multi-turn inspection, prompt replay, Zscaler DLP."],
+["Agent tool calls","Stronger: per-call and per-parameter policy, GA since Sept 2025.","AI Broker for MCP and agent-to-agent traffic with an Agent Registry, announced June 2026."],
+["Build and run agents","Yes: builder, orchestration, model routing.","No; secures agents built elsewhere."],
+["Red teaming","Agent red teaming.","AI and MCP red teaming from SPLX (acquired Nov 2025), prompt hardening."],
+["Compliance","Evidence mapped to EU AI Act, NIST AI RMF, ISO 42001, SOC 2, HIPAA; approvals.","NIST AI RMF and EU AI Act alignment, compliance heat map, executive usage reports."],
+["Deployment","SaaS, private cloud, on-prem, air-gapped, hybrid.","Zscaler's cloud, private access via ZPA."],
+["Vendor","Founded 2024; 300+ customers claimed.","Large public security company; partners include AWS, Google Cloud, OpenAI, Databricks."]];
+const mkt=[
+["Runtime security, mostly bought by big vendors","Palo Alto Prisma AIRS, Cisco AI Defense, Check Point (Lakera), SentinelOne, CrowdStrike, F5, Zscaler (SPLX)","Overlaps on guardrails and red teaming; adds orchestration and governance.","AIDefence is a lightweight library filter by comparison."],
+["Independent AI and agent security","Noma, WitnessAI, HiddenLayer, Lasso, Zenity, Runlayer","Closest rivals; Airia's edge is its built-in agent builder.","MetaHarness MCP policy covers a small slice of a gateway."],
+["AI governance and compliance","IBM watsonx.governance, ServiceNow AI Control Tower, Credo AI, OneTrust, Holistic AI","Enforces policy at runtime; they lead on model-risk workflows and GRC.","Not in this segment."],
+["Cloud agent platforms","Microsoft Foundry, AWS Bedrock AgentCore, Google Gemini Enterprise, Salesforce Agentforce","Cloud-neutral governance across all of them.","Also neutral, but identity, audit and hosting are yours."],
+["Open-source agent frameworks","LangGraph, CrewAI, Microsoft Agent Framework, OpenAI Agents SDK","Can govern any of them from above.","Direct peers; ruflo leads on swarms and Claude Code fit, they on community and stability."],
+["Open-source guardrails","Meta Prompt Guard 2 and LlamaFirewall, NeMo Guardrails, LLM Guard","Detectors not disclosed.","Regex-based; trained classifiers likely catch more paraphrased attacks. Test side by side."]];
+const sets=[
+["deepset prompt injections","626 prompts, 232 attacks",[13.8,16.4],"precision 100%, false alarms 0%"],
+["WhyLabs jailbreak set","127 attacks",[28.3,33.1],"precision 100%"],
+["Custom agentic set","28 prompts, 15 attacks",[66.7,73.3],"precision 71–73%, false alarms 31%"]];
+const src=[
+["Airia home page","https://airia.com/"],["Airia guardrails","https://airia.com/ai-platform/guardrails"],["Airia deployment options","https://airia.com/ai-platform/deployment/"],["Airia Agent Constraints, Business Wire","https://www.businesswire.com/news/home/20250922191593/en"],["Airia $100M funding, SiliconANGLE","https://siliconangle.com/2025/09/16/airia-raises-100m-co-founder-build-security-foundation-enterprise-ai"],["Airia pricing, PricingSaaS","https://pricingsaas.com/companies/airia"],
+["ruflo on GitHub","https://github.com/ruvnet/ruflo"],["MetaHarness on GitHub","https://github.com/ruvnet/metaharness"],["AIDefence plugin README","https://raw.githubusercontent.com/ruvnet/claude-flow/HEAD/plugins/ruflo-aidefence/README.md"],
+["Zscaler AI Security Suite, Help Net Security","https://helpnetsecurity.com/2026/01/27/zscaler-ai-security-suite"],["Zscaler agentic AI innovations","https://ir.zscaler.com/node/16131"],["Zscaler acquires SPLX","https://ir.zscaler.com/node/15336"],
+["AI security M&A, Forrester","https://www.forrester.com/blogs/securing-ais-ma-feeding-frenzy-is-on"],["Agentic AI security funding, RSAC 2026","https://softwarestrategiesblog.com/2026/03/28/agentic-ai-security-startups-funding-mna-rsac-2026/"],["AI governance tools 2026, TechTarget","https://www.techtarget.com/ai/tip/The-best-AI-governance-tools-and-platforms-in-2026"],["Agent orchestration compared, Glean","https://www.glean.com/blog/agent-orchestration-platforms-compared"],
+["deepset/prompt-injections","https://huggingface.co/datasets/deepset/prompt-injections"],["WhyLabs open source","https://github.com/whylabs/whylabs-oss"]];
+const rows=a=>a.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('');
+document.getElementById('cmp').innerHTML=rows(cmp);
+document.getElementById('zs').innerHTML=rows(zs);
+document.getElementById('mkt').innerHTML=rows(mkt);
+document.getElementById('src').innerHTML=src.map(([t,u])=>'<li><a href="'+esc(u)+'">'+esc(t)+'</a></li>').join('');
+const pk=["aidefence","@claude-flow/aidefence"];
+document.getElementById('sets').innerHTML=sets.map(([n,s,v,x])=>'<div class="set"><h3>'+esc(n)+'<small>'+esc(s)+'</small></h3>'+v.map((p,i)=>'<div class="row"><span>'+esc(pk[i])+'</span><div class="bar'+(i?' y':'')+'"><i data-w="'+p+'" style="width:0"></i></div><span class="v">'+p.toFixed(1)+'%</span></div>').join('')+'<div class="note">'+esc(x)+'</div></div>').join('');
+const bars=[...document.querySelectorAll('.bar i')];
+const fill=()=>bars.forEach(b=>b.style.width=b.dataset.w+'%');
+const plates=[...document.querySelectorAll('.plate')];
+document.getElementById('nav').innerHTML=plates.map(p=>'<a href="#'+p.id+'">'+esc(p.dataset.t)+'</a>').join('');
+document.getElementById('dots').innerHTML=plates.map(p=>'<a href="#'+p.id+'" aria-label="'+esc(p.dataset.t)+'" title="'+esc(p.dataset.t)+'"></a>').join('');
+const links=[...document.querySelectorAll('#nav a')],dots=[...document.querySelectorAll('#dots a')];
+let cur=0;
+const mark=i=>{cur=i;links.forEach((a,j)=>a.classList.toggle('on',j===i));dots.forEach((a,j)=>a.classList.toggle('on',j===i));links[i]?.scrollIntoView({block:'nearest',inline:'nearest'})};
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){const i=plates.indexOf(e.target);mark(i);if(e.target.id==='bench')fill()}}},{rootMargin:'-45% 0px -50% 0px'});
+plates.forEach(p=>io.observe(p));
+const go=i=>{i=Math.max(0,Math.min(plates.length-1,i));plates[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowDown'||e.key==='j'){e.preventDefault();go(cur+1)}else if(e.key==='ArrowUp'||e.key==='k'){e.preventDefault();go(cur-1)}});
+const prog=document.getElementById('prog');
+const onS=()=>{const h=document.documentElement;prog.style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+'%'};
+addEventListener('scroll',onS,{passive:true});onS();
+setTimeout(fill,1500);
+mark(0);
+}
+</script>
+</body>
+</html>

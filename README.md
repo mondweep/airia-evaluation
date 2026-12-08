@@ -6,6 +6,7 @@ An evaluation of [Airia](https://airia.com/), an enterprise AI security, governa
 - **Prompt-injection benchmark:** [benchmark/](benchmark/) — AIDefence run over 781 labelled prompts
 - **MetaHarness smoke test:** [metaharness/](metaharness/)
 - **Airia vs Zscaler for AI governance:** a head-to-head section in the report
+- **Shareable scroll-through page:** [site/index.html](site/index.html), a self-contained HTML version of the report (one section per screen)
 
 ## Headline findings
 
